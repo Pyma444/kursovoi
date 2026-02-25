@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ювелирный дом | Наши спонсоры и бренды</title>
+    <!-- Шрифты и иконки (как на предыдущей странице дизайнеров) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #faf8f5;
+            color: #2c2c2c;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Заголовок страницы */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #1e1e1e;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header h1 span {
+            color: #b4945c;
+        }
+
+        .page-header .subhead {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #6a6a6a;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .page-header .subhead::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #b4945c, transparent);
+        }
+
+        /* Сетка карточек брендов */
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Карточка бренда */
+        .brand-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem 1.8rem;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(180, 148, 92, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px rgba(180, 148, 92, 0.12);
+            border-color: rgba(180, 148, 92, 0.3);
+        }
+
+        /* Логотип (иконка) */
+        .brand-logo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f3efe9, #e8e0d5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.3rem;
+            box-shadow: 0 6px 12px rgba(180, 148, 92, 0.15);
+            transition: transform 0.3s;
+            font-size: 3.5rem;
+            color: #b4945c;
+        }
+
+        .brand-card:hover .brand-logo {
+            transform: scale(1.03);
+        }
+
+        /* Разноцветные варианты для разнообразия (можно добавить отдельные классы) */
+        .brand-logo i {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .brand-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1e1e1e;
+            margin-bottom: 0.3rem;
+        }
+
+        .brand-category {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b4945c;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .brand-description {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #5a5a5a;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        /* Ссылка на сайт бренда (заглушка) */
+        .brand-link {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #b4945c;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b4945c;
+            text-decoration: none;
+            transition: all 0.2s;
+            background: transparent;
+            margin-top: 0.5rem;
+        }
+
+        .brand-link:hover {
+            background: #b4945c;
+            color: white;
+        }
+
+        /* Футер */
+        .page-footer {
+            text-align: center;
+            padding-top: 2.5rem;
+            font-size: 0.9rem;
+            color: #8b8b8b;
+            border-top: 1px solid rgba(180, 148, 92, 0.2);
+            margin-top: 2rem;
+        }
+
+        .page-footer span {
+            color: #b4945c;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 600px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .brands-grid {
+                gap: 1.5rem;
+            }
+            .brand-logo {
+                width: 90px;
+                height: 90px;
+                font-size: 3rem;
+            }
+            .brand-name {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Декоративные бриллианты */
+        .header-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .header-decoration i {
+            color: #b4945c;
+            font-size: 1rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Заголовок -->
+        <header class="page-header">
+            <h1>Наши <span>спонсоры</span></h1>
+            <div class="header-decoration">
+                <i class="fas fa-gem"></i>
+                <i class="fas fa-gem"></i>
+                <i class="fas fa-gem"></i>
+            </div>
+            <p class="subhead">Легендарные ювелирные дома и бренды, которые поддерживают наше искусство и вдохновляют на создание шедевров.</p>
+        </header>
+
+        <!-- Сетка брендов-спонсоров -->
+        <section class="brands-grid">
+            <!-- Бренд 1: Luxe Gems -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2 class="brand-name">Luxe Gems</h2>
+                <p class="brand-category">Драгоценные камни</p>
+                <p class="brand-description">Поставщик редких бриллиантов и сапфиров. Партнёр выставок и постоянный спонсор наших коллекций.</p>
+                <a href="#" class="brand-link">luxegems.com</a>
+            </div>
+
+            <!-- Бренд 2: Golden Age -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <h2 class="brand-name">Golden Age</h2>
+                <p class="brand-category">Золотые украшения</p>
+                <p class="brand-description">Исторический дом с традициями. Поддерживает молодых дизайнеров и реставрационные проекты.</p>
+                <a href="#" class="brand-link">golden-age.com</a>
+            </div>
+
+            <!-- Бренд 3: Silver Moon -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <h2 class="brand-name">Silver Moon</h2>
+                <p class="brand-category">Серебро и эмаль</p>
+                <p class="brand-description">Специализируется на изысканных серебряных изделиях с эмалью. Спонсирует арт-резиденции.</p>
+                <a href="#" class="brand-link">silvermoon.io</a>
+            </div>
+
+            <!-- Бренд 4: Diamond Elite -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h2 class="brand-name">Diamond Elite</h2>
+                <p class="brand-category">Бриллианты премиум-класса</p>
+                <p class="brand-description">Лидер по огранке уникальных алмазов. Генеральный спонсор ежегодного ювелирного салона.</p>
+                <a href="#" class="brand-link">diamondelite.net</a>
+            </div>
+
+            <!-- Бренд 5: Pearl & Co -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-circle"></i> <!-- имитация жемчуга -->
+                </div>
+                <h2 class="brand-name">Pearl & Co</h2>
+                <p class="brand-category">Жемчуг и органика</p>
+                <p class="brand-description">Эксклюзивный поставщик культивированного и природного жемчуга. Поддерживает экологические инициативы.</p>
+                <a href="#" class="brand-link">pearlco.com</a>
+            </div>
+
+            <!-- Бренд 6: Atelier Lumière -->
+            <div class="brand-card">
+                <div class="brand-logo">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h2 class="brand-name">Atelier Lumière</h2>
+                <p class="brand-category">Дизайн и свет</p>
+                <p class="brand-description">Партнёр в создании световых инсталляций для презентаций украшений. Вдохновляет на эксперименты.</p>
+                <a href="#" class="brand-link">atelier-lumiere.com</a>
+            </div>
+        </section>
+
+        <!-- Блок "Стать спонсором" (призыв) -->
+        <div style="text-align: center; margin: 2rem 0 1rem;">
+            <p style="margin-top: 0.8rem; font-size: 1rem; color: #4a4a4a;">
+                Если вы готовы нас проспонсировать, <a href="#" style="color: #b4945c; text-decoration: none; border-bottom: 1px dotted;">станьте нашим спонсором</a>.
+            </p>
+        </div>
+
+        <!-- Футер -->
+        <footer class="page-footer">
+            <p>Привет Андрей</p>
+        </footer>
+    </div>
+</body>
+</html>
